@@ -1,0 +1,19 @@
+# Private state is never distributed.
+credentials.bin
+*.log
+diagnostic.json
+.env
+.env.*
+*.key
+*.p12
+*.pfx
+*.mobileprovision
+# Generated builds / editor state
+*.exe
+*.dll
+*.zip
+build/
+dist/
+.DS_Store
+.vscode/
+.idea/
