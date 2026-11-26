@@ -32,3 +32,26 @@ jobs:
         with:
           name: BJTUAutoLogin-macOS
           path: macos/build/BJTUAutoLogin-macOS.zip
+  release:
+    needs: [windows, macos]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'Release v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Package and publish tested builds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          version=$(python3 -c "import plistlib; print(plistlib.load(open('macos/Info.plist','rb'))['CFBundleShortVersionString'])")
+          cp README.md LICENSE artifacts/BJTUAutoLogin-Windows/
+          (cd artifacts/BJTUAutoLogin-Windows && zip ../BJTUAutoLogin-Windows.zip BJTUAutoLogin.exe README.md LICENSE)
+          cp artifacts/BJTUAutoLogin-macOS/BJTUAutoLogin-macOS.zip artifacts/
+          (cd artifacts && sha256sum BJTUAutoLogin-Windows.zip BJTUAutoLogin-macOS.zip > SHA256SUMS.txt)
+          gh release create "v$version" --target "$GITHUB_SHA" --title "v$version · 交大校园网助手" --prerelease --notes-file RELEASE_NOTES.md \
+            artifacts/BJTUAutoLogin-Windows.zip artifacts/BJTUAutoLogin-macOS.zip artifacts/SHA256SUMS.txt

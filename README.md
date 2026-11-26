@@ -9,7 +9,7 @@
 | 平台 | 形式 | 系统要求 | 验证情况 |
 | --- | --- | --- | --- |
 | Windows | 托盘程序 `.exe` | Windows 10/11、.NET Framework 4.8 | 已在真实 BJTU Wi-Fi、TUN 开启时查询到已认证状态；离线重连与失败限速通过模拟测试 |
-| macOS | 菜单栏应用 `.app` | macOS 13+，Apple Silicon 或 Intel | 已提供源码和通用二进制构建流程；需在 GitHub Actions 编译后，在校园网实测 |
+| macOS | 菜单栏应用 `.app` | macOS 13+，Apple Silicon 或 Intel | 已通过 GitHub Actions 通用应用编译与离线测试；校园网登录仍待实测 |
 
 真实掉线后的重新认证、重启后的自动启动仍需更多实机验证。TUN 是否允许直连取决于所用代理的路由规则；本程序不会替你关闭 TUN、修改系统代理或修改证书验证。
 
@@ -17,11 +17,13 @@
 
 当前为 `0.1.0` 早期版本。仓库中的源码不包含任何人的账号或密码。
 
-打开仓库 **Actions → Build and test**，选择最近一次成功运行，从 **Artifacts** 下载对应系统的构建产物。需登录 GitHub 才能下载 Actions 产物。仅使用两个平台检查均成功的构建。
+从 [Releases](https://github.com/Tausyen/bjtu-campus-autologin/releases) 下载对应系统的 ZIP。Windows 包含 `.exe`，Mac 包含 Apple Silicon / Intel 通用 `.app`。每次发布须先通过两个平台的构建与离线测试。
+
+开发中的构建也可在 **Actions → Build and test → 成功运行 → Artifacts** 下载；Actions 产物需要登录 GitHub 且有保存期限。日常使用优先选择 Releases。
 
 ### Windows
 
-1. 解压 `BJTUAutoLogin-Windows`，把 `.exe` 放到准备长期保留的位置，双击运行。
+1. 解压 `BJTUAutoLogin-Windows.zip`，把 `.exe` 放到准备长期保留的位置，双击运行。
 2. 输入自己的八位学号与校园网密码，点击“保存并重试”。
 3. 勾选“登录 Windows 后自动启动”。之后会在用户登录 Windows 后运行。
 4. 关闭窗口后继续运行；右下角托盘可以打开窗口、暂停、退出或取消自启。
@@ -32,7 +34,7 @@
 
 ### macOS
 
-1. 解压构建产物中的 `BJTUAutoLogin-macOS.zip`，把 `BJTUAutoLogin.app` 放进“应用程序”文件夹。
+1. 解压 `BJTUAutoLogin-macOS.zip`，把 `BJTUAutoLogin.app` 放进“应用程序”文件夹。
 2. 运行应用，在窗口中填写自己的学号和密码。以后可从菜单栏“交大网 → 账号与状态…”打开窗口。
 3. 在 macOS 的 Wi-Fi 设置中连接并开启校园网络的“自动加入”。Mac 版依赖系统加入 Wi-Fi，负责网页认证与掉线后的重试。
 4. 勾选“登录 Mac 后自动启动”；如系统要求确认，在“系统设置 → 通用 → 登录项”中处理。
